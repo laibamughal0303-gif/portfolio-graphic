@@ -1,0 +1,366 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Laiba Anwar Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+/* Layout: fixed twilight scene (sky, castle, fireworks, carriage) behind full-screen story chapters; the sky darkens from sunset to night as you scroll. */
+:root{
+  --night:#0b0a24; --dusk:#2a1f5c; --violet:#6a4bb0; --sunset:#f0a46a; --gold:#f3d58a; --goldDeep:#c99a3e; --royal:#2f4fa8; --ink:#f6f0ff; --mist:rgba(236,228,255,.78);
+  --display:'Cinzel','Trajan Pro',Georgia,serif; --body:'Cormorant Garamond',Georgia,serif;
+  --p:0;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--night)}
+body{margin:0;background:var(--night);color:var(--ink);font-family:var(--body);font-size:1.25rem;line-height:1.55;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:rgba(11,10,36,.9)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* ---------- fixed scene ---------- */
+#scene{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+#sky{position:absolute;inset:0;background:linear-gradient(180deg,
+  color-mix(in srgb,#5a3fa0 calc((1 - var(--p))*100%),#0b0a24) 0%,
+  color-mix(in srgb,#b0609c calc((1 - var(--p))*100%),#171447) 55%,
+  color-mix(in srgb,#f3a56d calc((1 - var(--p))*100%),#2a2466) 100%)}
+#sun{position:absolute;left:50%;bottom:calc(14% - var(--p)*30%);width:46vmin;height:46vmin;transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(circle,rgba(255,226,160,.95),rgba(255,170,110,.35) 45%,transparent 70%);opacity:calc(1 - var(--p)*1.4)}
+#stars{position:absolute;inset:0;opacity:calc(var(--p)*1.6)}
+#fx{position:absolute;inset:0;width:100%;height:100%}
+#castle{position:absolute;left:50%;bottom:0;width:max(1100px,120vw);transform:translateX(-50%);height:auto;opacity:.95}
+#veil{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,transparent 20%,rgba(8,6,30,.55) 100%)}
+#carriage{position:absolute;bottom:7%;left:0;width:clamp(170px,26vw,340px);will-change:transform;filter:drop-shadow(0 0 14px rgba(255,214,120,.7))}
+
+/* ---------- nav ---------- */
+nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  padding:.8rem max(16px,env(safe-area-inset-left,0px)) .8rem max(16px,env(safe-area-inset-right,0px));background:linear-gradient(180deg,rgba(11,10,36,.85),transparent)}
+.logo{font-family:var(--display);letter-spacing:.18em;font-size:.95rem;color:var(--gold);text-decoration:none;white-space:nowrap}
+nav ul{display:flex;gap:1.4rem;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:none}
+nav ul::-webkit-scrollbar{display:none}
+nav li a{font-family:var(--display);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--mist);white-space:nowrap;padding:.3rem 0;border-bottom:1px solid transparent}
+nav li a:hover,nav li a.on{color:var(--gold);border-color:var(--gold)}
+
+/* ---------- chapters ---------- */
+main{position:relative;z-index:2}
+section{min-height:100svh;display:flex;align-items:center;padding-block:6.5rem 4rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{width:100%;max-width:1080px;margin:0 auto;min-width:0}
+.eyebrow{font-family:var(--display);font-size:.78rem;letter-spacing:.38em;text-transform:uppercase;color:var(--sunset);margin:0 0 .6rem}
+h1,h2{font-family:var(--display);font-weight:600;margin:0;text-wrap:balance;color:var(--gold);
+  text-shadow:0 2px 0 rgba(0,0,0,.25),0 0 40px rgba(255,200,120,.35);letter-spacing:.04em}
+h1{font-size:clamp(2.8rem,10vw,7.5rem);line-height:1;text-transform:uppercase;
+  background:linear-gradient(180deg,#fff6d8,#e9c46a 55%,#b9852e);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 18px rgba(0,0,0,.45))}
+h2{font-size:clamp(2.2rem,6.5vw,4.4rem);line-height:1.05;text-transform:uppercase;margin-bottom:1.6rem}
+h3{font-family:var(--display);font-size:1.1rem;letter-spacing:.08em;margin:0 0 .3rem;color:var(--ink)}
+p{margin:0 0 1rem;color:var(--mist);max-width:62ch}
+.panel{background:linear-gradient(160deg,rgba(24,18,70,.62),rgba(14,10,46,.55));border:1px solid rgba(243,213,138,.28);border-radius:18px;padding:clamp(1.2rem,3vw,2.2rem);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+
+/* hero */
+#home .wrap{text-align:center}
+.role{font-style:italic;font-size:clamp(1.2rem,3vw,1.8rem);color:var(--ink);margin:1.2rem auto 2rem;max-width:40ch;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.btn{display:inline-block;font-family:var(--display);letter-spacing:.2em;text-transform:uppercase;font-size:.8rem;text-decoration:none;padding:.95rem 1.8rem;border-radius:999px;
+  border:1px solid var(--gold);color:var(--gold);background:rgba(11,10,36,.45);transition:.25s}
+.btn:hover{background:var(--gold);color:var(--night);box-shadow:0 0 30px rgba(243,213,138,.6)}
+.scrollhint{display:block;margin-top:3rem;font-family:var(--display);font-size:.7rem;letter-spacing:.4em;color:var(--mist);text-transform:uppercase}
+
+/* about */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.6rem}
+.stat{text-align:center;padding:1rem .5rem;border-top:1px solid rgba(243,213,138,.4)}
+.stat b{display:block;font-family:var(--display);font-size:clamp(2rem,5vw,3.2rem);color:var(--gold);font-weight:600;line-height:1}
+.stat span{font-size:1rem;letter-spacing:.06em;color:var(--mist)}
+.two{display:grid;grid-template-columns:1.2fr 1fr;gap:2rem;align-items:start}
+.two>*{min-width:0}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.list li{padding:.55rem 0;border-bottom:1px solid rgba(243,213,138,.18);color:var(--ink)}
+.list li small{display:block;color:var(--mist);font-size:1rem}
+
+/* skills */
+.chips{display:flex;flex-wrap:wrap;gap:.7rem}
+.chip{font-family:var(--display);font-size:.8rem;letter-spacing:.12em;padding:.7rem 1.1rem;border-radius:999px;border:1px solid rgba(243,213,138,.45);background:rgba(11,10,36,.55);color:var(--gold);text-transform:uppercase}
+.chip.big{font-size:1rem;padding:.9rem 1.5rem;background:linear-gradient(135deg,rgba(243,213,138,.2),rgba(47,79,168,.3))}
+.group{margin-bottom:1.8rem}
+.group h3{color:var(--sunset);letter-spacing:.3em;font-size:.8rem;text-transform:uppercase;margin-bottom:.8rem}
+
+/* experience timeline */
+.tl{position:relative;display:grid;gap:1.2rem;padding-left:1.8rem;border-left:1px solid rgba(243,213,138,.5)}
+.tl article{position:relative}
+.tl article::before{content:"";position:absolute;left:calc(-1.8rem - 5px);top:.55rem;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px var(--gold)}
+.tl .yrs{font-family:var(--display);color:var(--sunset);letter-spacing:.2em;font-size:.75rem;text-transform:uppercase}
+
+/* work */
+#work .wrap{max-width:1240px}
+.works{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1.1rem}
+.work{all:unset;cursor:pointer;display:block;position:relative;border-radius:14px;overflow:hidden;aspect-ratio:5/7;border:1px solid rgba(243,213,138,.35);background:#120d38;transition:transform .35s,box-shadow .35s}
+.work img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.work:hover,.work:focus-visible{transform:translateY(-6px);box-shadow:0 18px 50px rgba(243,213,138,.25)}
+.work:hover img{transform:scale(1.06)}
+.work span{position:absolute;left:0;right:0;bottom:0;padding:2.2rem .9rem .8rem;font-family:var(--display);font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);background:linear-gradient(0deg,rgba(8,6,30,.9),transparent)}
+#lb{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:rgba(6,4,24,.92);padding:2rem 16px}
+#lb[hidden]{display:none!important}
+#lb img{max-height:88svh;max-width:100%;border-radius:10px;box-shadow:0 0 80px rgba(243,213,138,.25)}
+#lb button{position:absolute;top:calc(1rem + env(safe-area-inset-top,0px));right:1rem;background:none;border:1px solid var(--gold);color:var(--gold);font-family:var(--display);padding:.6rem 1rem;border-radius:999px;cursor:pointer;letter-spacing:.15em;font-size:.75rem}
+
+/* contact */
+#contact .wrap{text-align:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin:2rem auto 0;max-width:760px;text-align:left}
+.cards .panel{display:flex;flex-direction:column;gap:.4rem;min-width:0}
+.cards b{font-family:var(--display);font-size:.75rem;letter-spacing:.3em;color:var(--sunset);text-transform:uppercase;font-weight:500}
+.cards .val{font-family:var(--display);font-size:1.15rem;color:var(--ink);overflow-wrap:anywhere;user-select:all}
+.cards button{align-self:flex-start;margin-top:.4rem;background:none;border:1px solid rgba(243,213,138,.5);color:var(--gold);font-family:var(--display);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;padding:.5rem .9rem;border-radius:999px;cursor:pointer}
+.cards button:hover{background:var(--gold);color:var(--night)}
+footer{position:relative;z-index:2;text-align:center;padding:2rem 16px 3rem;font-size:1rem;color:var(--mist)}
+
+.pre{opacity:0;transform:translateY(34px)}
+.rv{transition:opacity .9s ease,transform .9s ease}
+
+@media (max-width:760px){
+  .two{grid-template-columns:1fr}
+  nav{flex-direction:column;align-items:flex-start;gap:.3rem}
+  nav ul{width:100%}
+  section{padding-top:7.5rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{transition:none}.pre{opacity:1;transform:none}}
+</style>
+
+<div id="scene" aria-hidden="true">
+  <div id="sky"></div>
+  <div id="sun"></div>
+  <svg id="stars" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 100 100"></svg>
+  <canvas id="fx"></canvas>
+  <svg id="castle" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax meet">
+    <defs>
+      <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2468"/><stop offset="1" stop-color="#0d0b2e"/></linearGradient>
+      <linearGradient id="tw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3c92"/><stop offset="1" stop-color="#1b1650"/></linearGradient>
+      <linearGradient id="sp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f6fd0"/><stop offset="1" stop-color="#23327a"/></linearGradient>
+    </defs>
+    <path d="M0 420 Q250 340 520 400 T1000 380 T1600 410 V600 H0Z" fill="#3a2f80" opacity=".55"/>
+    <g fill="url(#tw)" stroke="#a9a0ff" stroke-opacity=".25">
+      <rect x="690" y="250" width="220" height="230"/>
+      <rect x="560" y="300" width="80" height="180"/><rect x="960" y="300" width="80" height="180"/>
+      <rect x="760" y="120" width="80" height="200"/>
+      <rect x="640" y="210" width="56" height="150"/><rect x="904" y="210" width="56" height="150"/>
+      <rect x="460" y="340" width="60" height="140"/><rect x="1080" y="340" width="60" height="140"/>
+    </g>
+    <g fill="url(#sp)">
+      <path d="M752 122 L800 10 L848 122Z"/><path d="M636 212 L668 120 L700 212Z"/><path d="M900 212 L932 120 L964 212Z"/>
+      <path d="M552 302 L600 200 L648 302Z"/><path d="M952 302 L1000 200 L1048 302Z"/>
+      <path d="M452 342 L490 262 L528 342Z"/><path d="M1072 342 L1110 262 L1148 342Z"/>
+      <path d="M690 250 L800 190 L910 250Z"/>
+    </g>
+    <g stroke="#f3d58a" stroke-width="3"><path d="M800 10V-18"/><path d="M668 120V92"/><path d="M932 120V92"/><path d="M600 200V176"/><path d="M1000 200V176"/></g>
+    <g fill="#ffd98a">
+      <rect x="788" y="160" width="12" height="26" rx="6"/><rect x="800" y="220" width="12" height="26" rx="6"/>
+      <rect x="720" y="290" width="14" height="30" rx="7"/><rect x="770" y="290" width="14" height="30" rx="7"/><rect x="816" y="290" width="14" height="30" rx="7"/><rect x="866" y="290" width="14" height="30" rx="7"/>
+      <rect x="652" y="250" width="12" height="24" rx="6"/><rect x="920" y="250" width="12" height="24" rx="6"/>
+      <rect x="590" y="350" width="12" height="26" rx="6"/><rect x="1010" y="350" width="12" height="26" rx="6"/>
+      <rect x="478" y="380" width="10" height="22" rx="5"/><rect x="1100" y="380" width="10" height="22" rx="5"/>
+      <path d="M780 480 V400 a20 20 0 0 1 40 0 V480Z"/>
+    </g>
+    <path d="M0 470 Q300 420 600 462 T1200 450 T1600 470 V600 H0Z" fill="url(#hill)"/>
+    <g fill="#14103a"><path d="M40 470 l30 -90 l30 90Z"/><path d="M90 480 l24 -70 l24 70Z"/><path d="M1440 470 l30 -100 l30 100Z"/><path d="M1500 480 l26 -76 l26 76Z"/><path d="M280 470 l22 -60 l22 60Z"/><path d="M1250 470 l22 -60 l22 60Z"/></g>
+  </svg>
+  <svg id="carriage" viewBox="0 0 320 210">
+    <g stroke="#f3d58a" stroke-width="5" fill="none" stroke-linecap="round">
+      <circle cx="82" cy="150" r="42"/><circle cx="82" cy="150" r="8" fill="#f3d58a"/>
+      <circle cx="232" cy="154" r="34"/><circle cx="232" cy="154" r="7" fill="#f3d58a"/>
+      <path d="M82 108v84M40 150h84M52 120l60 60M112 120l-60 60" stroke-width="2.5"/>
+      <path d="M232 120v68M198 154h68M208 130l48 48M256 130l-48 48" stroke-width="2.5"/>
+    </g>
+    <path d="M60 128 C54 70 96 34 150 34 C210 34 262 66 270 128 L286 138 L286 146 L52 146Z" fill="#e8ecff" stroke="#f3d58a" stroke-width="4"/>
+    <path d="M96 128 C94 86 114 64 150 64 C188 64 214 88 214 128Z" fill="#2c3f94" stroke="#f3d58a" stroke-width="3"/>
+    <path d="M70 128 C68 96 82 72 104 56" stroke="#f3d58a" stroke-width="3" fill="none"/>
+    <circle cx="150" cy="22" r="8" fill="#f3d58a"/>
+    <path d="M286 138 q24 -4 26 -26" stroke="#f3d58a" stroke-width="4" fill="none" stroke-linecap="round"/>
+  </svg>
+  <div id="veil"></div>
+</div>
+
+<nav>
+  <a class="logo" href="#home">LAIBA ANWAR</a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#work">My Work</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<main>
+  <section id="home">
+    <div class="wrap">
+      <p class="eyebrow rv">Once upon a design</p>
+      <h1 class="rv">Laiba<br>Anwar</h1>
+      <p class="role rv" style="margin-inline:auto">Graphic designer, web developer and teacher, turning ideas into stories people want to step into.</p>
+      <a class="btn rv" href="#work">See my work</a>
+      <span class="scrollhint">Scroll to begin</span>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <p class="eyebrow rv">Chapter one</p>
+      <h2 class="rv">About me</h2>
+      <div class="panel rv">
+        <p>A dedicated, creative and hardworking professional with experience in teaching, graphic designing and web development. I create attractive designs, build websites and explain things so they make sense.</p>
+        <p>I work comfortably in Microsoft Office, Blender, C++ and Python. I learn fast, communicate clearly and like solving problems.</p>
+        <div class="stats">
+          <div class="stat"><b>2</b><span>Years in Graphic Designing</span></div>
+          <div class="stat"><b>1</b><span>Year in Web Development</span></div>
+          <div class="stat"><b>1</b><span>Year in Teaching</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <p class="eyebrow rv">Chapter two</p>
+      <h2 class="rv">Education</h2>
+      <div class="two">
+        <ul class="list panel rv">
+          <li><h3>BSCS</h3><small>Bachelor of Science in Computer Science</small></li>
+          <li><h3>Intermediate (FSc)</h3><small>Punjab College</small></li>
+          <li><h3>Matriculation</h3><small>Scholar Public School</small></li>
+        </ul>
+        <div class="panel rv">
+          <h3>Certificate</h3>
+          <p style="margin:0">Graphic Designer Student, COTHM</p>
+          <h3 style="margin-top:1.2rem">Languages</h3>
+          <p style="margin:0">English, Urdu, C++, Python</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <p class="eyebrow rv">Chapter three</p>
+      <h2 class="rv">My skills</h2>
+      <div class="panel rv">
+        <div class="group"><h3>Professional</h3>
+          <div class="chips"><span class="chip big">Graphic Designing</span><span class="chip big">Web Development</span><span class="chip big">Software Engineering</span><span class="chip big">Professional Teaching</span></div></div>
+        <div class="group"><h3>Computer and technical</h3>
+          <div class="chips"><span class="chip">Microsoft Word</span><span class="chip">Microsoft Excel</span><span class="chip">Microsoft PowerPoint</span><span class="chip">Blender</span><span class="chip">C++</span><span class="chip">Python</span><span class="chip">Basic Computer Operations</span></div></div>
+        <div class="group" style="margin:0"><h3>Personal strengths</h3>
+          <div class="chips"><span class="chip">Creative and Innovative</span><span class="chip">Hardworking</span><span class="chip">Quick Learner</span><span class="chip">Good Communication</span><span class="chip">Teamwork and Leadership</span><span class="chip">Time Management</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <p class="eyebrow rv">Chapter four</p>
+      <h2 class="rv">Experience</h2>
+      <div class="panel rv">
+        <div class="tl">
+          <article><span class="yrs">2 years</span><h3>Graphic Designing</h3><p style="margin:0">Posters, social media posts and promotional designs for food, lifestyle and automotive subjects.</p></article>
+          <article><span class="yrs">1 year</span><h3>Web Development</h3><p style="margin:0">Designing and building websites.</p></article>
+          <article><span class="yrs">1 year</span><h3>Teaching</h3><p style="margin:0">Effective, clear teaching with strong communication.</p></article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <p class="eyebrow rv">Chapter five</p>
+      <h2 class="rv">My work</h2>
+      <div class="works rv">
+        <button class="work" data-src="img/cupcake.jpg" aria-label="Open Cupcake poster"><img src="img/cupcake.jpg" alt="Delicious cupcake poster with chocolate drizzle" loading="lazy"><span>Cupcake</span></button>
+        <button class="work" data-src="img/salmon.jpg" aria-label="Open Special Delicious poster"><img src="img/salmon.jpg" alt="Special Delicious salmon salad offer poster" loading="lazy"><span>Special Delicious</span></button>
+        <button class="work" data-src="img/icecream.jpg" aria-label="Open Ice Cream poster"><img src="img/icecream.jpg" alt="Pistachio, blueberry and strawberry ice cream poster" loading="lazy"><span>Ice Cream</span></button>
+        <button class="work" data-src="img/cookie.jpg" aria-label="Open Buy Now cookie poster"><img src="img/cookie.jpg" alt="Buy one get one free cookie poster" loading="lazy"><span>Buy Now</span></button>
+        <button class="work" data-src="img/porsche.jpg" aria-label="Open Porsche Pink poster"><img src="img/porsche.jpg" alt="Porsche Pink GT3SR poster" loading="lazy"><span>Porsche Pink</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <p class="eyebrow rv">The next chapter</p>
+      <h2 class="rv">Contact me</h2>
+      <p class="rv" style="margin-inline:auto">Have a design, a website or a class in mind? Get in touch.</p>
+      <div class="cards rv">
+        <div class="panel"><b>Phone</b><span class="val" id="ph">03285597826</span><button data-copy="ph">Copy</button></div>
+        <div class="panel"><b>Email</b><span class="val" id="em">amjadanwar89890</span><button data-copy="em">Copy</button></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>Laiba Anwar · Graphic Designer · Web Developer · Teacher<br>References available upon request.</footer>
+
+<div id="lb" hidden><button id="lbx">Close</button><img alt=""></div>
+
+<script>
+(function(){
+  var root=document.documentElement,car=document.getElementById('carriage');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // stars
+  var st=document.getElementById('stars'),s='';
+  for(var i=0;i<110;i++){var x=Math.random()*100,y=Math.random()*70,r=Math.random()*.22+.06;s+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r.toFixed(2)+'" fill="#fff" opacity="'+(Math.random()*.6+.3).toFixed(2)+'"/>'}
+  st.innerHTML=s;
+
+  // scroll: sky darkness + carriage travel
+  function onScroll(){
+    var max=document.documentElement.scrollHeight-innerHeight;
+    var p=max>0?Math.min(1,Math.max(0,scrollY/max)):0;
+    root.style.setProperty('--p',p.toFixed(3));
+    var w=car.getBoundingClientRect().width||260;
+    var x=-w+(innerWidth+w*2)*p;
+    car.style.transform='translate3d('+x+'px,'+(Math.sin(p*30)*5)+'px,0)';
+    var cur='home';
+    document.querySelectorAll('section').forEach(function(sec){if(sec.getBoundingClientRect().top<innerHeight*.4)cur=sec.id});
+    document.querySelectorAll('nav li a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+cur)});
+  }
+  addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+
+  // fireworks
+  var cv=document.getElementById('fx'),cx=cv.getContext('2d'),parts=[],W,H,dpr=Math.min(2,devicePixelRatio||1);
+  function size(){W=cv.width=innerWidth*dpr;H=cv.height=innerHeight*dpr}
+  size();addEventListener('resize',size);
+  var cols=['#ffd98a','#ff9bd1','#9bb8ff','#ffffff','#b79cff','#ffb36b'];
+  function burst(){
+    var x=(Math.random()*.8+.1)*W,y=(Math.random()*.4+.08)*H,c=cols[Math.random()*cols.length|0],n=56;
+    for(var i=0;i<n;i++){var a=i/n*6.283,v=(Math.random()*1.6+1.6)*dpr;parts.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:c})}
+  }
+  var last=0,nextB=0;
+  function frame(t){
+    cx.globalCompositeOperation='destination-out';cx.fillStyle='rgba(0,0,0,.18)';cx.fillRect(0,0,W,H);
+    cx.globalCompositeOperation='lighter';
+    if(t>nextB){burst();nextB=t+900+Math.random()*1400}
+    for(var i=parts.length-1;i>=0;i--){var p=parts[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.02*dpr;p.vx*=.985;p.vy*=.985;p.l-=.012;
+      if(p.l<=0){parts.splice(i,1);continue}
+      cx.globalAlpha=p.l;cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,1.8*dpr,0,6.283);cx.fill()}
+    cx.globalAlpha=1;requestAnimationFrame(frame)
+  }
+  if(!reduce)requestAnimationFrame(frame);
+
+  // reveal on scroll (only elements below the fold are hidden first)
+  if('IntersectionObserver' in window&&!reduce){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target)}})},{threshold:.12});
+    document.querySelectorAll('.rv').forEach(function(el){
+      if(el.getBoundingClientRect().top>innerHeight){el.classList.add('pre');io.observe(el)}
+    });
+  }
+
+  // lightbox
+  var lb=document.getElementById('lb'),li=lb.querySelector('img');
+  document.querySelectorAll('.work').forEach(function(b){b.addEventListener('click',function(){li.src=b.dataset.src;li.alt=b.querySelector('img').alt;lb.hidden=false})});
+  function close(){lb.hidden=true}
+  document.getElementById('lbx').addEventListener('click',close);
+  lb.addEventListener('click',function(e){if(e.target===lb)close()});
+  addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+
+  // copy buttons
+  document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
+    var el=document.getElementById(b.dataset.copy),txt=el.textContent;
+    function ok(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)}
+    try{navigator.clipboard.writeText(txt).then(ok,function(){sel(el)})}catch(e){sel(el)}
+    function sel(n){var r=document.createRange();r.selectNodeContents(n);var s=getSelection();s.removeAllRanges();s.addRange(r)}
+  })});
+})();
+</script>
+
+</body></html>
